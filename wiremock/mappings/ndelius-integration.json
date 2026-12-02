@@ -1,6 +1,47 @@
 {
   "mappings": [
     {
+      "priority": 1,
+      "request": {
+        "url": "/next-appointment-details/X987654",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "responsibleOfficer": {
+            "name": { "forename": "Test", "middleName": null, "surname": "Officer" },
+            "telephoneNumber": "01234567891"
+          },
+          "futureAppointments": [
+            {
+              "id": 1,
+              "datetime": "2099-01-01T10:00:00",
+              "description": "Unpaid work appointment",
+              "type": { "code": "CUPA", "description": "CP/UPW - Appointment/Attendance (NS)" },
+              "location": null,
+              "officer": {
+                "code": "N01A001",
+                "name": { "forename": "Test", "middleName": null, "surname": "Officer" }
+              }
+            },
+            {
+              "id": 2,
+              "datetime": "2099-01-02T10:00:00",
+              "description": "Office appointment",
+              "type": { "code": "OFFICE", "description": "Office appointment" },
+              "location": { "officeDescription": "Test Office" },
+              "officer": {
+                "code": "N01A001",
+                "name": { "forename": "Test", "middleName": null, "surname": "Officer" }
+              }
+            }
+          ]
+        },
+        "headers": { "Content-Type": "application/json;charset=UTF-8" }
+      }
+    },
+    {
       "request": {
         "urlPattern": "/basic-details/(.*?)/(.*?)",
         "method": "GET"

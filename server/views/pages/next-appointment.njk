@@ -131,10 +131,72 @@
                               {{ appointmentRadioButton.text }}
                             </label>
                           </div>
+                          {% if appointmentRadioButton.isUpw %}
                           <div class="govuk-radios__conditional govuk-radios__conditional--hidden"
                                id="conditional-address-{{ appointmentRadioButton.value }}">
+                            <div id="use-address-hint" class="govuk-hint">
+                              This is an unpaid work appointment so an address must be manually entered.
+                            </div>
 
+                            <div id="conditional-alt-address-section_{{ appointmentRadioButton.value }}">
 
+                              {% if (showAddAddress and appointmentRadioButton.checked) or not appointmentRadioButton.checked %}
+                                <div class="govuk-form-group">
+                                  <label class="govuk-heading-m">
+                                    Please use the button below to add an address
+                                  </label>
+                                  {{ govukButton({
+                                    text: "Save Progress and Add Address" ,
+                                    preventDoubleClick: "true",
+                                    type: "submit",
+                                    name: "action",
+                                    value: "alternateAddressForAppointment_"+appointmentRadioButton.value,
+                                    classes: "govuk-button--primary",
+                                    attributes: {
+                                      id: "add-alternate-address-button"
+                                    }
+                                  }) }}
+                                </div>
+                              {% endif %}
+
+                              {% if showUpdateAddress and appointmentRadioButton.checked %}
+                                <div class="govuk-form-group">
+                                  <p id="postal-address">
+                                    {% if breachNotice.alternateNextAppointmentLocation.officeDescription %} {{ breachNotice.alternateNextAppointmentLocation.officeDescription }}
+                                      <br/>{% endif %}
+                                    {% if breachNotice.alternateNextAppointmentLocation.buildingName %} {{ breachNotice.alternateNextAppointmentLocation.buildingName }}
+                                      <br/>{% endif %}
+                                    {% if breachNotice.alternateNextAppointmentLocation.buildingName or breachNotice.alternateNextAppointmentLocation.streetName %} {{ breachNotice.alternateNextAppointmentLocation.buildingNumber }} {{ breachNotice.alternateNextAppointmentLocation.streetName }}
+                                      <br/>{% endif %}
+                                    {% if breachNotice.alternateNextAppointmentLocation.district %} {{ breachNotice.alternateNextAppointmentLocation.district }}<br/>{% endif %}
+                                    {% if breachNotice.alternateNextAppointmentLocation.townCity %} {{ breachNotice.alternateNextAppointmentLocation.townCity }}<br/>{% endif %}
+                                    {% if breachNotice.alternateNextAppointmentLocation.county %} {{ breachNotice.alternateNextAppointmentLocation.county }}<br/>{% endif %}
+                                    {% if breachNotice.alternateNextAppointmentLocation.postcode %} {{ breachNotice.alternateNextAppointmentLocation.postcode }}<br/>{% endif %}
+                                  </p>
+
+                                  <label class="govuk-heading-m">
+                                    Please use the button below to update the address
+                                  </label>
+
+                                  {{ govukButton({
+                                    text: "Save Progress and Update Address" ,
+                                    preventDoubleClick: "true",
+                                    type: "submit",
+                                    name: "action",
+                                    value: "alternateAddressForAppointment_"+appointmentRadioButton.value,
+                                    classes: "govuk-button--primary",
+                                    attributes: {
+                                      id: "update-alternate-address-button"
+                                    }
+                                  }) }}
+                                </div>
+
+                              {% endif %}
+                            </div>
+                          </div>
+                          {% else %}
+                          <div class="govuk-radios__conditional govuk-radios__conditional--hidden"
+                               id="conditional-address-{{ appointmentRadioButton.value }}">
 
                             <div class="govuk-form-group">
                               <fieldset class="govuk-fieldset"
@@ -232,6 +294,7 @@
                               </fieldset>
                             </div>
                           </div>
+                          {% endif %}
                         {% endfor %}
                       </div>
                     </fieldset>

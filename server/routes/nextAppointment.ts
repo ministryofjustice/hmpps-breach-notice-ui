@@ -68,84 +68,13 @@ export default function nextAppointmentRoutes(
       return
     }
 
-    nextAppointmentDetails.futureAppointments = filterAppointments(nextAppointmentDetails.futureAppointments)
-    const appointmentRadioButtons = initiateNextAppointmentRadioButtonsAndApplySavedSelections(
-      nextAppointmentDetails.futureAppointments,
-      breachNotice,
-    )
-    const responsibleOfficerDisplayValue = officerDisplayValue(nextAppointmentDetails.responsibleOfficer.name)
+    const nextAppointmentViewData = prepareNextAppointmentViewData(nextAppointmentDetails, breachNotice)
     if (await commonUtils.redirectRequired(breachNotice, res)) return
-    const useContactNumber = breachNotice.optionalNumberChecked ? 'No' : 'Yes'
-    const testBoolean = null
-    const selectNextAppointment =
-      breachNotice.selectNextAppointment === null || !breachNotice.selectNextAppointment ? 'No' : 'Yes'
-
-    let useAboveAddress
-    let showAddAddress
-    let showUpdateAddress
-
-    if (
-      breachNotice.alternateNextAppointmentLocationSelected !== null &&
-      breachNotice.alternateNextAppointmentLocationSelected === true
-    ) {
-      useAboveAddress = false
-      if (
-        breachNotice.alternateNextAppointmentLocation &&
-        breachNotice.alternateNextAppointmentLocation.addressId !== null
-      ) {
-        showUpdateAddress = true
-        showAddAddress = false
-      }
-
-      if (
-        breachNotice.alternateNextAppointmentLocation === null ||
-        breachNotice.alternateNextAppointmentLocation?.addressId === null
-      ) {
-        showUpdateAddress = false
-        showAddAddress = true
-      }
-    }
-
-    if (
-      breachNotice.alternateNextAppointmentLocationSelected !== null &&
-      breachNotice.alternateNextAppointmentLocationSelected === false
-    ) {
-      useAboveAddress = true
-
-      if (
-        breachNotice.alternateNextAppointmentLocation &&
-        breachNotice.alternateNextAppointmentLocation.addressId !== null
-      ) {
-        showUpdateAddress = true
-        showAddAddress = false
-      }
-
-      if (
-        breachNotice.alternateNextAppointmentLocation === null ||
-        breachNotice.alternateNextAppointmentLocation?.addressId === null
-      ) {
-        showUpdateAddress = false
-        showAddAddress = true
-      }
-    }
-
-    // need to default to add address if still null after above checks
-    if (showUpdateAddress === null && showAddAddress === null) {
-      showAddAddress = true
-    }
 
     res.render('pages/next-appointment', {
       breachNotice,
-      nextAppointmentDetails,
-      appointmentRadioButtons,
-      responsibleOfficerDisplayValue,
-      useContactNumber,
+      ...nextAppointmentViewData,
       currentPage,
-      selectNextAppointment,
-      testBoolean,
-      useAboveAddress,
-      showAddAddress,
-      showUpdateAddress,
     })
   })
 
@@ -290,6 +219,7 @@ export default function nextAppointmentRoutes(
     }
 
     breachNotice.selectNextAppointment = req.body.selectNextAppointment === 'Yes'
+    let isUPWAppointment = false
     if (breachNotice.selectNextAppointment) {
       nextAppointmentDetails.futureAppointments
         .filter(
@@ -301,6 +231,7 @@ export default function nextAppointmentRoutes(
           breachNotice.nextAppointmentType = futureAppointment.type.description
           breachNotice.nextAppointmentLocation = locationDisplayValue(futureAppointment.location)
           breachNotice.nextAppointmentOfficer = officerDisplayValue(futureAppointment.officer.name)
+          isUPWAppointment = futureAppointment.type.code === 'CUPA'
         })
     } else {
       breachNotice.nextAppointmentId = null
@@ -322,7 +253,7 @@ export default function nextAppointmentRoutes(
       }
     }
 
-    const errorMessages: ErrorMessages = performValidation(breachNotice, submitAction)
+    const errorMessages: ErrorMessages = performValidation(breachNotice, submitAction, isUPWAppointment)
     const hasErrors: boolean = Object.keys(errorMessages).length > 0
 
     if (!hasErrors && submitAction !== 'refreshData') {
@@ -341,83 +272,22 @@ export default function nextAppointmentRoutes(
         res.redirect(`/check-your-report/${id}`)
       }
     } else {
-      nextAppointmentDetails.futureAppointments = filterAppointments(nextAppointmentDetails.futureAppointments)
-      const appointmentRadioButtons = initiateNextAppointmentRadioButtonsAndApplySavedSelections(
-        nextAppointmentDetails.futureAppointments,
-        breachNotice,
-      )
-      const responsibleOfficerDisplayValue = officerDisplayValue(nextAppointmentDetails.responsibleOfficer.name)
-      const useContactNumber = breachNotice.optionalNumberChecked ? 'No' : 'Yes'
-      const selectNextAppointment =
-        breachNotice.selectNextAppointment === null || !breachNotice.selectNextAppointment ? 'No' : 'Yes'
-
-      let useAboveAddress
-      let showAddAddress
-      let showUpdateAddress
-
-      if (
-        breachNotice.alternateNextAppointmentLocationSelected !== null &&
-        breachNotice.alternateNextAppointmentLocationSelected === true
-      ) {
-        useAboveAddress = false
-        // check if the curretnly selected thing has an address
-        if (
-          breachNotice.alternateNextAppointmentLocation &&
-          breachNotice.alternateNextAppointmentLocation.addressId !== null
-        ) {
-          showUpdateAddress = true
-          showAddAddress = false
-        }
-
-        if (
-          breachNotice.alternateNextAppointmentLocation === null ||
-          breachNotice.alternateNextAppointmentLocation?.addressId === null
-        ) {
-          showUpdateAddress = false
-          showAddAddress = true
-        }
-      }
-
-      if (
-        breachNotice.alternateNextAppointmentLocationSelected !== null &&
-        breachNotice.alternateNextAppointmentLocationSelected === false
-      ) {
-        useAboveAddress = true
-        // do something with location
-        if (
-          breachNotice.alternateNextAppointmentLocation &&
-          breachNotice.alternateNextAppointmentLocation.addressId !== null
-        ) {
-          showUpdateAddress = true
-          showAddAddress = false
-        }
-
-        if (
-          breachNotice.alternateNextAppointmentLocation === null ||
-          breachNotice.alternateNextAppointmentLocation?.addressId === null
-        ) {
-          showUpdateAddress = false
-          showAddAddress = true
-        }
-      }
+      const nextAppointmentViewData = prepareNextAppointmentViewData(nextAppointmentDetails, breachNotice)
 
       res.render('pages/next-appointment', {
         breachNotice,
-        nextAppointmentDetails,
-        appointmentRadioButtons,
-        responsibleOfficerDisplayValue,
-        useContactNumber,
+        ...nextAppointmentViewData,
         errorMessages,
         currentPage,
-        selectNextAppointment,
-        useAboveAddress,
-        showAddAddress,
-        showUpdateAddress,
       })
     }
   })
 
-  function performValidation(breachNotice: BreachNotice, submitAction: string): ErrorMessages {
+  function performValidation(
+    breachNotice: BreachNotice,
+    submitAction: string,
+    isUPWAppointment: boolean,
+  ): ErrorMessages {
     const errorMessages: ErrorMessages = {}
     if (breachNotice.optionalNumberChecked) {
       // Cannot be blank if set to use custom number
@@ -442,8 +312,8 @@ export default function nextAppointmentRoutes(
 
     if (breachNotice.selectNextAppointment) {
       if (breachNotice.nextAppointmentId != null) {
-        // check we have answered yes or no
-        if (breachNotice.alternateNextAppointmentLocationSelected === null) {
+        // check we have answered yes or no (skips if selected next appointment is UPW)
+        if (breachNotice.alternateNextAppointmentLocationSelected === null && !isUPWAppointment) {
           errorMessages.nextAppointmentNoAddressSelection = {
             text: 'Please enter a value for Do you want to use the address above?',
           }
@@ -469,6 +339,66 @@ export default function nextAppointmentRoutes(
     return errorMessages
   }
 
+  function prepareNextAppointmentViewData(nextAppointmentDetails: NextAppointmentDetails, breachNotice: BreachNotice) {
+    const futureAppointments = filterAppointments(nextAppointmentDetails.futureAppointments)
+
+    const appointmentRadioButtons = initiateNextAppointmentRadioButtonsAndApplySavedSelections(
+      futureAppointments,
+      breachNotice,
+    )
+    const responsibleOfficerDisplayValue = officerDisplayValue(nextAppointmentDetails.responsibleOfficer.name)
+    const useContactNumber = breachNotice.optionalNumberChecked ? 'No' : 'Yes'
+    const selectNextAppointment =
+      breachNotice.selectNextAppointment === null || !breachNotice.selectNextAppointment ? 'No' : 'Yes'
+
+    let useAboveAddress: boolean | null = null
+    let showAddAddress: boolean | null = null
+    let showUpdateAddress: boolean | null = null
+
+    if (breachNotice.alternateNextAppointmentLocationSelected === true) {
+      useAboveAddress = false
+      if (
+        breachNotice.alternateNextAppointmentLocation &&
+        breachNotice.alternateNextAppointmentLocation.addressId !== null
+      ) {
+        showUpdateAddress = true
+        showAddAddress = false
+      } else {
+        showUpdateAddress = false
+        showAddAddress = true
+      }
+    }
+
+    if (breachNotice.alternateNextAppointmentLocationSelected === false) {
+      useAboveAddress = true
+      if (
+        breachNotice.alternateNextAppointmentLocation &&
+        breachNotice.alternateNextAppointmentLocation.addressId !== null
+      ) {
+        showUpdateAddress = true
+        showAddAddress = false
+      } else {
+        showUpdateAddress = false
+        showAddAddress = true
+      }
+    }
+
+    if (showUpdateAddress === null && showAddAddress === null) {
+      showAddAddress = true
+    }
+
+    return {
+      nextAppointmentDetails: { ...nextAppointmentDetails, futureAppointments },
+      appointmentRadioButtons,
+      responsibleOfficerDisplayValue,
+      useContactNumber,
+      selectNextAppointment,
+      useAboveAddress,
+      showAddAddress,
+      showUpdateAddress,
+    }
+  }
+
   function initiateNextAppointmentRadioButtonsAndApplySavedSelections(
     futureAppointments: Array<FutureAppointment>,
     breachNotice: BreachNotice,
@@ -485,6 +415,7 @@ export default function nextAppointmentRoutes(
         .filter(item => item)
         .join(', '),
       value: `${futureAppointment.id}`,
+      isUpw: futureAppointment.type.code === 'CUPA',
       checked: breachNotice.nextAppointmentId && breachNotice.nextAppointmentId === futureAppointment.id,
     }))
   }
