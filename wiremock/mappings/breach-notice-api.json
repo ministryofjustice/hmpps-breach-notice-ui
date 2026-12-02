@@ -2,6 +2,104 @@
   "mappings": [
     {
       "request": {
+        "url": "/breach-notice-api/breach-notice/7e5ff9e8-cbde-4f0a-be73-9f2bf2c19058",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "id": "7e5ff9e8-cbde-4f0a-be73-9f2bf2c19058",
+          "crn": "X987654",
+          "completedDate": null,
+          "terminated": false,
+          "basicDetailsSaved": true,
+          "warningTypeSaved": true,
+          "warningDetailsSaved": true,
+          "optionalNumberChecked": false,
+          "selectNextAppointment": false,
+          "nextAppointmentId": null,
+          "alternateNextAppointmentLocationSelected": null,
+          "alternateNextAppointmentLocation": null
+        },
+        "headers": { "Content-Type": "application/json;charset=UTF-8" }
+      }
+    },
+    {
+      "request": {
+        "url": "/breach-notice-api/breach-notice/44a75b39-5c1c-4783-9e64-5878a452c986",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "id": "44a75b39-5c1c-4783-9e64-5878a452c986",
+          "crn": "X987654",
+          "completedDate": null,
+          "terminated": false,
+          "basicDetailsSaved": true,
+          "warningTypeSaved": true,
+          "warningDetailsSaved": true,
+          "optionalNumberChecked": false,
+          "selectNextAppointment": true,
+          "nextAppointmentId": 2,
+          "alternateNextAppointmentLocationSelected": false,
+          "alternateNextAppointmentLocation": null
+        },
+        "headers": { "Content-Type": "application/json;charset=UTF-8" }
+      }
+    },
+    {
+      "request": {
+        "url": "/breach-notice-api/breach-notice/683a8021-2fc0-4ae5-97a0-82e2e53a634a",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "jsonBody": {
+          "id": "683a8021-2fc0-4ae5-97a0-82e2e53a634a",
+          "crn": "X987654",
+          "completedDate": null,
+          "terminated": false,
+          "basicDetailsSaved": true,
+          "warningTypeSaved": true,
+          "warningDetailsSaved": true,
+          "optionalNumberChecked": false,
+          "selectNextAppointment": true,
+          "nextAppointmentId": 1,
+          "alternateNextAppointmentLocationSelected": true,
+          "alternateNextAppointmentLocation": {
+            "id": "b7fcf289-d7a8-424b-bb4f-4fa472e4c04c",
+            "addressId": -1,
+            "status": "Default",
+            "officeDescription": "UPW Test Centre",
+            "buildingName": null,
+            "buildingNumber": "1",
+            "streetName": "Test Street",
+            "district": null,
+            "townCity": "York",
+            "county": "Yorkshire",
+            "postcode": "YO1 1AA"
+          }
+        },
+        "headers": { "Content-Type": "application/json;charset=UTF-8" }
+      }
+    },
+    {
+      "request": {
+        "url": "/breach-notice-api/breach-notice/44a75b39-5c1c-4783-9e64-5878a452c986",
+        "method": "PUT"
+      },
+      "response": { "status": 200 }
+    },
+    {
+      "request": {
+        "url": "/breach-notice-api/breach-notice/683a8021-2fc0-4ae5-97a0-82e2e53a634a",
+        "method": "PUT"
+      },
+      "response": { "status": 200 }
+    },
+    {
+      "request": {
         "url": "/breach-notice-api/breach-notice/00000000-0000-0000-0000-000000000001",
         "method": "GET"
       },
