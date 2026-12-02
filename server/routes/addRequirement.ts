@@ -64,7 +64,7 @@ export default function addRequirementRoutes(
         breachNotice.id,
         res.locals.user.username,
       )
-      requirements.breachReasons.push({ code: '-1', description: '[Please Select]' })
+      requirements.breachReasons.push({ code: '-1', description: '[Please select]' })
       const breachReasons = convertReferenceDataListToSelectItemList(requirements.breachReasons)
 
       const requirementsList = createFailuresBeingEnforcedRequirementSelectList(
@@ -158,7 +158,7 @@ export default function addRequirementRoutes(
         return
       }
 
-      requirements.breachReasons.push({ code: '-1', description: '[Please Select]' })
+      requirements.breachReasons.push({ code: '-1', description: '[Please select]' })
       const breachReasons = convertReferenceDataListToSelectItemList(requirements.breachReasons)
 
       const requirementsList = createFailuresBeingEnforcedRequirementSelectList(

@@ -62,7 +62,7 @@
               {% if not showEmbeddedError %}
 
                 {% include "partials/review-required.njk" %}
-                <h1 class="govuk-heading-l">Breach Notice - Basic details</h1>
+                <h1 id="heading" class="govuk-heading-l">Basic details</h1>
 
                 <h2 class="govuk-heading-m">Title and full name</h2>
                 <p id="title-and-full-name">{{ breachNotice.titleAndFullName }}</p>
@@ -259,17 +259,6 @@
                   }
                 }) }}
                 {{ govukButton({
-                  text: "Save progress and close",
-                  type: "submit",
-                  name: "action",
-                  value: "saveProgressAndClose",
-                  classes: "govuk-button--secondary",
-                  attributes: {
-                    id: "close-button"
-                  }
-                }) }}
-
-                {{ govukButton({
                   text: "Refresh from National Delius",
                   preventDoubleClick: "true",
                   type: "submit",
@@ -278,6 +267,16 @@
                   classes: "govuk-button--secondary",
                   attributes: {
                     id: "refresh-from-ndelius--button"
+                  }
+                }) }}
+                {{ govukButton({
+                  text: "Save progress and close",
+                  type: "submit",
+                  name: "action",
+                  value: "saveProgressAndClose",
+                  classes: "govuk-button--secondary",
+                  attributes: {
+                    id: "close-button"
                   }
                 }) }}
               </div>

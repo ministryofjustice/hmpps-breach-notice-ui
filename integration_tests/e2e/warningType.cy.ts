@@ -1,6 +1,7 @@
 context('Warning Type page', () => {
   it('will throw an error if warning type is not selected', () => {
     cy.visit('/warning-type/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Warning type')
     cy.get('#continue-button').click()
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
     cy.get('#warningType-error')
@@ -10,6 +11,7 @@ context('Warning Type page', () => {
 
   it('will throw an error if sentence type is not selected', () => {
     cy.visit('/warning-type/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Warning type')
     cy.get('#sentence-type').select('-1')
     cy.get('#continue-button').click()
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
@@ -20,16 +22,19 @@ context('Warning Type page', () => {
 
   it('will default Sentence Type on page visit when not saved', () => {
     cy.visit('/warning-type/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Warning type')
     cy.get('#sentence-type').find('option:selected').should('have.text', 'sdo')
   })
 
   it('will NOT default Sentence Type on page when saved', () => {
     cy.visit('/warning-type/00000000-0000-0000-0000-900000000001')
+    cy.get('#heading').should('contain.text', 'Warning type')
     cy.get('#sentence-type').find('option:selected').should('have.text', 'Community Order')
   })
 
   it('should navigate to warning-details if all selections have been made', () => {
     cy.visit('/warning-type/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Warning type')
     cy.get('[type="radio"]').check('FOW')
     cy.get('select').select('CO')
     cy.get('#continue-button').click()
@@ -50,6 +55,7 @@ context('Warning Type page', () => {
   it('should return to check your report if came from check your report', () => {
     cy.visit('/warning-type/00000000-1111-2222-3333-000000000001?returnTo=check-your-report')
     cy.url().should('include', '/warning-type')
+    cy.get('#heading').should('contain.text', 'Warning type')
     cy.get('#warningType').click()
     cy.get('#continue-button').click()
     cy.url().should('include', '/check-your-report/')

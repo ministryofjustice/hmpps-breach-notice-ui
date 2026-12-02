@@ -1,12 +1,14 @@
 context('Next Appointment page', () => {
   it('can default readonly fields', () => {
     cy.visit('/next-appointment/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.get('#responsible-officer').should('contain.text', 'ROForename ROSurname')
     cy.get('#contact-number').should('contain.text', '01234567891')
   })
 
   it('selecting no on use RO contact number radio and leaving new field blank causes a validation error', () => {
     cy.visit('/next-appointment/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.get('#useContactNumber-2').click()
     cy.get('#continue-button').click()
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
@@ -17,6 +19,7 @@ context('Next Appointment page', () => {
 
   it('entering more than 35 characters in the contact number field causes validation error', () => {
     cy.visit('/next-appointment/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.get('#useContactNumber-2').click()
     cy.get('#contact-by-phone').type('0123456789012345678901234567890123456')
     cy.get('#continue-button').click()
@@ -28,6 +31,7 @@ context('Next Appointment page', () => {
 
   it('entering non-numeric characters in the contact number field causes validation error', () => {
     cy.visit('/next-appointment/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.get('#useContactNumber-2').click()
     cy.get('#contact-by-phone').type('0123a56t8pO')
     cy.get('#continue-button').click()
@@ -42,6 +46,7 @@ context('Next Appointment page', () => {
 
   it('should return to check your report if came from check your report', () => {
     cy.visit('/next-appointment/00000000-1111-2222-3333-000000000001?returnTo=check-your-report')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.url().should('include', '/next-appointment')
     cy.get('#continue-button').click()
     cy.url().should('include', '/check-your-report/')
@@ -49,13 +54,16 @@ context('Next Appointment page', () => {
 
   it('message should appear when no appointments exist for offender', () => {
     cy.visit('/next-appointment/00000000-0000-0000-0000-100000000002')
-    cy.get('#selectNextAppointment-2').should('exist').click()
+    cy.get('#heading').should('contain.text', 'Next appointment')
+    cy.get('#selectNextAppointment-2').should('exist')
+    cy.get('#selectNextAppointment-2').click()
     cy.get('#conditional-selectNextAppointment-2').should('exist')
     cy.get('#no-appointment-error').should('exist')
   })
 
   it('message should appear when officer has no number in LDAP', () => {
     cy.visit('/next-appointment/00000000-0000-0000-0000-100000000002')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.get('#contact-number').should('exist')
     cy.get('#contact-number')
       .should('be.visible')
@@ -64,6 +72,7 @@ context('Next Appointment page', () => {
 
   it('should contain officeDescription in next appointment field', () => {
     cy.visit('/next-appointment/00012345-4444-5555-0000-000000000007')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.contains('Moorland Centre').should('exist')
   })
 
@@ -86,22 +95,26 @@ context('Next Appointment page', () => {
 
   it('should show update address button if no has been selected for use above address and an address exists', () => {
     cy.visit('/next-appointment/12345677-7777-7777-700000000055')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.get('#update-alternate-address-button').should('exist')
     cy.get('#postal-address').should('exist')
   })
 
   it('should show officeDescription', () => {
     cy.visit('/next-appointment/12345677-7777-7777-700000000055')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.contains('An Office Description').should('exist')
   })
 
   it('should show add address button if no has been selected for use above address and an address DOES NOT exists', () => {
     cy.visit('/next-appointment/12345677-7777-7777-700000000033')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.get('#add-alternate-address-button').should('exist')
   })
 
   it('should show validation warning if NO has been selected for use above address and an address DOES NOT exists and continue pressed', () => {
     cy.visit('/next-appointment/12345677-7777-7777-700000000033')
+    cy.get('#heading').should('contain.text', 'Next appointment')
     cy.get('#add-alternate-address-button').should('exist')
     cy.get('#postal-address').should('not.exist')
     cy.get('#continue-button').should('exist').click()
