@@ -4,6 +4,7 @@ import { toUserDate } from '../utilities/dateUtils'
 context('Basic Details page', () => {
   it('can default readonly fields', () => {
     cy.visit('/basic-details/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#title-and-full-name').should('contain.text', 'Mr Billy The Kid')
     cy.get('#crn').should('contain.text', 'X017052')
     cy.get('#postal-address').should('contain.text', '281 Postal Default Street')
@@ -21,6 +22,7 @@ context('Basic Details page', () => {
   it('entering a date more than 7 days in the future causes a validation error', () => {
     const dateSevenDaysInTheFuture = toUserDate(LocalDate.now().plusDays(8).toString())
     cy.visit('/basic-details/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#date-of-letter').type(dateSevenDaysInTheFuture)
     cy.get('#continue-button').click()
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
@@ -32,6 +34,7 @@ context('Basic Details page', () => {
   it('entering a date in the past causes a validation error', () => {
     const dateInThePast = toUserDate(LocalDate.now().minusDays(1).toString())
     cy.visit('/basic-details/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#date-of-letter').type(dateInThePast)
     cy.get('#continue-button').click()
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
@@ -42,6 +45,7 @@ context('Basic Details page', () => {
 
   it('entering a date in an invalid format causes a validation error', () => {
     cy.visit('/basic-details/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#date-of-letter').type('123456')
     cy.get('#continue-button').click()
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
@@ -52,6 +56,7 @@ context('Basic Details page', () => {
 
   it('entering an Office Reference with more than 30 characterst causes a validation error', () => {
     cy.visit('/basic-details/00000000-0000-0000-0000-000000000001')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#office-reference').type('1234567891-1234567891-1234567891')
     cy.get('#continue-button').click()
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
@@ -62,6 +67,7 @@ context('Basic Details page', () => {
 
   it('return to screen after save and address no longer returned from integrations', () => {
     cy.visit('/basic-details/f1234567-12e3-45ba-ba67-1b34bf7b0099')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
     cy.get('.govuk-error-summary__list > li > a').should('have.attr', 'href').and('include', 'reply-address')
     cy.get('.govuk-error-summary__list > li > a').should(
@@ -72,7 +78,7 @@ context('Basic Details page', () => {
 
   it('ordered lists should always have please select first', () => {
     cy.visit('/basic-details/f1234567-12e3-45ba-ba67-1b34bf7b0099')
-    cy.get('#alternate-address').should('exist')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#alternate-address').children().first().should('have.text', 'Please select')
     cy.get('#alternate-reply-address').should('exist')
     cy.get('#alternate-reply-address').children().first().should('have.text', 'Please select')
@@ -98,6 +104,7 @@ context('Basic Details page', () => {
 
   it('should return to check your report if came from check your report', () => {
     cy.visit('/basic-details/00000000-1111-2222-3333-000000000001?returnTo=check-your-report')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.url().should('include', '/basic-details')
     cy.get('#continue-button').click()
     cy.url().should('include', '/check-your-report/')
@@ -105,6 +112,7 @@ context('Basic Details page', () => {
 
   it('should show alternate Reply Address choices if no default but alternates to choose from', () => {
     cy.visit('/basic-details/92eb37f7-e315-47ea-870a-7fb6eb6e5b0f')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.url().should('include', '/basic-details')
     cy.contains('Please specify the reply address that the person on probation should contact.').should('exist')
     cy.get('#reply-address').should('not.exist')
@@ -133,6 +141,7 @@ context('Basic Details page', () => {
   it('add address button should display when no default or reply addresses are present', () => {
     cy.visit('/basic-details/f1234567-12e3-45ba-9999-1b34bf7b9999')
     cy.url().should('include', '/basic-details')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#AddAddressMessage').should('be.visible')
     cy.contains(
       'No reply address can be found for this responsible officer. Please add an address by selecting the button below',
@@ -144,6 +153,7 @@ context('Basic Details page', () => {
   it('when address has been added manually and null returned for reply addresses from integration dont show alternate address section', () => {
     cy.visit('/basic-details/29292929-29e3-45ba-2929-1b34bf7b2929')
     cy.url().should('include', '/basic-details')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#alternate-reply-address').should('not.exist')
     cy.get('#update-address-button').should('exist').should('be.visible')
   })
@@ -151,6 +161,7 @@ context('Basic Details page', () => {
   it('when address has been added manually and an empty list is returned for reply addresses from integration dont show alternate address section', () => {
     cy.visit('/basic-details/12312312-29b1-45c1-2929-123123123123')
     cy.url().should('include', '/basic-details')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#alternate-reply-address').should('not.exist')
     cy.get('#update-address-button').should('exist').should('be.visible')
   })
@@ -158,12 +169,14 @@ context('Basic Details page', () => {
   it('update address button should display when no default present or reply addresses and stored address id is -1', () => {
     cy.visit('/basic-details/12121212-12e3-45ba-9999-121212121212')
     cy.url().should('include', '/basic-details')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#update-address-button').should('exist').should('be.visible')
   })
 
   it('basic details correctly shows stored breach notice reply address when none returned from integration', () => {
     cy.visit('/basic-details/a18eab88-7729-4000-a628-33f0b7670393')
     cy.url().should('include', '/basic-details')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#reply-address').should(
       'contain.text',
       '\n                   Description\n                   Name\n                  21 Jump Street\n                    \n                   District 9\n                   London\n                   Westminster\n                   SW1 1AA\n                ',
@@ -180,6 +193,7 @@ context('Basic Details page', () => {
   it('should not show default address if previously stored default was a real address from NDelius that is no longer present and should show add instead if no default or alternate addresses now available', () => {
     cy.visit('/basic-details/076767676-827f-4934-bbd1-767676767676')
     cy.url().should('include', '/basic-details')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('.govuk-error-summary__title').should('exist').should('contain.text', 'There is a problem')
     cy.contains(
       'Reply address: the previously selected address is no longer available. Please select an alternative.',
@@ -190,6 +204,7 @@ context('Basic Details page', () => {
   it('add address deeplink should appear when only no address available', () => {
     cy.visit('/basic-details/00000000-ff00-0000-0000-000000000001')
     cy.url().should('include', '/basic-details')
+    cy.get('#heading').should('contain.text', 'Basic details')
     cy.get('#no-address-message')
       .should('be.visible')
       .should('contain.text', 'No postal address found in National Delius')

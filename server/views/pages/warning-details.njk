@@ -38,7 +38,7 @@
       <div class="govuk-grid-column-two-thirds">
         {% if not showEmbeddedError %}
         {% include "partials/review-required.njk" %}
-        <h1
+        <h1 id="heading"
           class="govuk-heading-l">{{ "Warning details" + " - " + breachNotice.breachNoticeTypeDescription | lower }}</h1>
         <h2 class="govuk-heading-m">
           Condition being enforced

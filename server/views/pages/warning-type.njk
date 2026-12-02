@@ -37,7 +37,7 @@
         {% if not showEmbeddedError %}
         {% include "partials/review-required.njk" %}
 
-        <h1 class="govuk-heading-l">Breach Notice - Warning type</h1>
+        <h1 id="heading" class="govuk-heading-l">Warning type</h1>
 
         {{ govukRadios({
           id: "warning-type",
