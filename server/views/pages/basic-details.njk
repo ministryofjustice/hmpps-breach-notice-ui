@@ -259,17 +259,6 @@
                   }
                 }) }}
                 {{ govukButton({
-                  text: "Save progress and close",
-                  type: "submit",
-                  name: "action",
-                  value: "saveProgressAndClose",
-                  classes: "govuk-button--secondary",
-                  attributes: {
-                    id: "close-button"
-                  }
-                }) }}
-
-                {{ govukButton({
                   text: "Refresh from National Delius",
                   preventDoubleClick: "true",
                   type: "submit",
@@ -278,6 +267,16 @@
                   classes: "govuk-button--secondary",
                   attributes: {
                     id: "refresh-from-ndelius--button"
+                  }
+                }) }}
+                {{ govukButton({
+                  text: "Save progress and close",
+                  type: "submit",
+                  name: "action",
+                  value: "saveProgressAndClose",
+                  classes: "govuk-button--secondary",
+                  attributes: {
+                    id: "close-button"
                   }
                 }) }}
               </div>
