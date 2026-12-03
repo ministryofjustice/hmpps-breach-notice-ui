@@ -39,7 +39,7 @@
         {% if not showEmbeddedError %}
         {% include "partials/review-required.njk" %}
         <h1 id="heading"
-          class="govuk-heading-l">{{ "Warning details" + " - " + breachNotice.breachNoticeTypeDescription | lower }}</h1>
+          class="govuk-heading-l">{{ "Warning details" + " - " + (breachNotice.breachNoticeTypeDescription | lower | capitalize) }}</h1>
         <h2 class="govuk-heading-m">
           Condition being enforced
         </h2>
