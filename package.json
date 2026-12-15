@@ -41,7 +41,6 @@
     "@ministryofjustice/hmpps-rest-client": "^2.3.0",
     "@types/qs": "^6.15.1",
     "agentkeepalive": "^4.6.0",
-    "applicationinsights": "^3.17.1",
     "body-parser": "^2.4.0",
     "bunyan": "^1.8.15",
     "bunyan-format": "^0.2.1",
