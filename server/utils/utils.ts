@@ -1,4 +1,4 @@
-import { ParsedQs } from 'qs'
+import type { ParsedQs } from 'qs'
 import { DeliusAddress, IntegrationError, Name } from '../data/ndeliusIntegrationApiClient'
 import { BreachNotice, BreachNoticeAddress } from '../data/breachNoticeApiClient'
 import { ErrorMessages, SelectItem } from '../data/uiModels'
