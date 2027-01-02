@@ -31,7 +31,7 @@
     "npm": "^12"
   },
   "dependencies": {
-    "@aws-sdk/client-sqs": "^3.1192.0",
+    "@aws-sdk/client-sqs": "^3.1197.0",
     "@js-joda/core": "^6.3.2",
     "@js-joda/timezone": "^3.2.1",
     "@ministryofjustice/frontend": "^12.0.2",
@@ -55,7 +55,7 @@
     "http-errors": "^2.0.1",
     "jwt-decode": "^4.0.0",
     "nocache": "^4.0.0",
-    "nunjucks": "^3.2.4",
+    "nunjucks": "^3.2.5",
     "passport": "^0.7.0",
     "passport-oauth2": "^1.8.0",
     "redis": "6.4.0",
@@ -81,13 +81,13 @@
     "@types/passport-oauth2": "^1.8.0",
     "@types/superagent": "^8.1.11",
     "@types/supertest": "^7.2.1",
-    "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.76.0",
-    "audit-ci": "^7.1.1",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "audit-ci": "^7.1.3",
     "aws-sdk-client-mock": "^4.1.0",
     "chokidar": "^3.6.0",
     "concurrently": "^10.1.0",
-    "cypress": "^16.6.0",
+    "cypress": "^16.7.0",
     "cypress-multi-reporters": "^2.1.0",
     "del": "9.0.1",
     "esbuild": "^0.28.2",
@@ -95,44 +95,44 @@
     "esbuild-plugin-copy": "^2.1.1",
     "esbuild-plugin-manifest": "^1.0.5",
     "esbuild-sass-plugin": "^3.7.0",
-    "glob": "^15.0.3",
+    "glob": "^15.0.17",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
-    "jest-html-reporter": "^4.4.3",
+    "jest-html-reporter": "^4.4.4",
     "jest-junit": "^17.0.0",
     "jsonwebtoken": "^9.0.3",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "mocha-junit-reporter": "^2.2.1",
     "nock": "^14.0.17",
     "prettier": "^3.10.3",
     "prettier-plugin-jinja-template": "^2.2.0",
     "supertest": "^7.3.2",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29.4.16",
     "typescript": "^6.0.3",
     "wiremock": "^3.13.3"
   },
   "overrides": {
-    "brace-expansion": "5.1.4",
-    "js-yaml": "5.6.0",
-    "shell-quote": "1.12.0",
+    "brace-expansion": "5.1.6",
+    "js-yaml": "5.6.1",
+    "shell-quote": "1.12.1",
     "@jest/reporters": {
-      "glob": "15.0.3",
+      "glob": "15.0.17",
       "minimatch": "11.0.13"
     },
     "jest-config": {
-      "glob": "15.0.3",
+      "glob": "15.0.17",
       "minimatch": "11.0.13"
     },
     "jest-runtime": {
-      "glob": "15.0.3",
+      "glob": "15.0.17",
       "minimatch": "11.0.13"
     },
     "mocha": {
-      "glob": "15.0.3",
+      "glob": "15.0.17",
       "minimatch": "11.0.13"
     },
     "test-exclude": {
-      "glob": "15.0.3",
+      "glob": "15.0.17",
       "minimatch": "11.0.13"
     }
   },
